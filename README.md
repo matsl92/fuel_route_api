@@ -11,7 +11,39 @@ A Django REST API that plans the cheapest legal fuel stops for a long-haul truck
 
 The vehicle is assumed to have a 500-mile max range, get 10 MPG, and start with a full tank (not counted in cost). A 10% safety buffer is applied, so the planner treats effective range as 450 miles.
 
-## Quick start
+## Quick start with Docker
+
+```bash
+git clone <repo-url>
+cd fuel_route_api
+docker compose up --build
+```
+
+The API is then at `http://localhost:8000/api/route/`. Try it from another terminal:
+
+```bash
+curl -X POST http://localhost:8000/api/route/ \
+  -H "Content-Type: application/json" \
+  -d '{"start": {"lat": 32.7767, "lng": -96.797}, "end": {"lat": 34.0522, "lng": -118.2437}}'
+```
+
+Run the tests in the container:
+
+```bash
+docker compose run --rm web python manage.py test
+```
+
+The image runs [gunicorn](https://gunicorn.org/) as a non-root user. These environment variables configure it:
+
+| Variable | Default | Notes |
+|---|---|---|
+| `DJANGO_DEBUG` | `true` in the code, `false` in the image | `docker-compose.yml` sets it to `true` for local use |
+| `DJANGO_SECRET_KEY` | none | Required when debug is off |
+| `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | Comma-separated |
+
+The API doesn't use the database, so the container doesn't run migrations. The Django admin won't work there without them.
+
+## Quick start without Docker
 
 ```bash
 # clone and enter the repo
@@ -111,6 +143,8 @@ python manage.py test
 fuel_route_api/
 ├── manage.py
 ├── requirements.txt
+├── Dockerfile
+├── docker-compose.yml
 ├── data/
 │   └── fuel_stations_final.csv      # ~7,500 geocoded US fuel stations
 ├── fuel_route_api/                  # Django project config
