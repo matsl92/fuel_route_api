@@ -12,9 +12,8 @@ Dockerfile
 docker-compose.yml
 .dockerignore
 README.md
-task.txt
 
 # Only used to build data/fuel_stations_final.csv
 geocode_stations.py
-fuel-prices-for-be-assessment.csv
+fuel-prices-raw.csv
 fuel-prices-with-coords.csv

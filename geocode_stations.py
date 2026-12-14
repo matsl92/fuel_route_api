@@ -19,7 +19,7 @@ from datetime import datetime, timedelta
 from geopy.geocoders import Nominatim
 from geopy.exc import GeocoderTimedOut, GeocoderServiceError, GeocoderRateLimited
 
-INPUT_FILE       = "fuel-prices-for-be-assessment.csv"
+INPUT_FILE       = "fuel-prices-raw.csv"
 OUTPUT_FILE      = "fuel-prices-with-coords.csv"
 REQUEST_DELAY    = 1.1
 RATE_LIMIT_WAITS = [10, 20, 40]
